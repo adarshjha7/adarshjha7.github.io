@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adarsh Jha · Engineer</title>
+<meta name="description" content="Adarsh Jha — backend-focused full-stack engineer in Hyderabad. Production SaaS with React, NestJS and PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, concrete, numbers first — an engineer who ships ops software.
+   IDEA: a metro/transit route map — his work literally runs buses and terminals.
+   PICTURE: hero route map; career = red line, FleetZen = blue, Terminal 44 = amber, IEEE = green; a bus travels the line.
+   COLOUR and TYPE: white / night #0e1116, line colours as accents; Figtree 800 + Figtree.
+   LAYOUT: hero map, ruled impact row, each job a vertical line with stations per achievement, skills, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0b10,#eef0f4);--mute:light-dark(#5a5f6b,#a3a9b6);--rule:light-dark(#e4e6eb,#262b35);--card:light-dark(#f6f7f9,#151a22);
+--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#22c07a);--stn:light-dark(#fff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.02em}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.mute{color:var(--mute)}
+/* nav */
+nav{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.logo{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.logo i{width:22px;height:22px;border-radius:50%;border:5px solid var(--red);background:var(--stn)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--mute)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card)}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;font-family:inherit;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:-.035em;line-height:.95}
+.role{font-size:clamp(19px,2vw,23px);font-weight:700;margin:18px 0 12px}
+.lede{font-size:17px;color:var(--mute);max-width:52ch;margin-bottom:26px}
+.open{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;margin-bottom:22px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card)}
+.open b{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.map{width:100%;height:auto;display:block}
+.map text{fill:var(--ink);font:700 17px Figtree,sans-serif}
+.map .s{fill:var(--mute);font-weight:500;font-size:14px}
+.map .ln{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.map .st{fill:var(--stn);stroke:var(--ink);stroke-width:5}
+.map .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.map text{font-size:19px}.map .s{font-size:15px}}
+/* impact */
+.impact{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:28px 20px;border-left:1px solid var(--rule)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.stat span{display:block;margin-top:10px;color:var(--mute);font-size:15px;line-height:1.4}
+.stat:nth-child(1) strong{color:var(--blue)}.stat:nth-child(2) strong{color:var(--amber)}.stat:nth-child(3) strong{color:var(--red)}.stat:nth-child(4) strong{color:var(--green)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:22px 14px}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){.links a{padding:10px 7px;font-size:15px}.logo{font-size:15px}nav{gap:8px}}@media(max-width:430px){.links a[href="#research"]{display:none}}
+/* work */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:36px}
+.head p{max-width:46ch}
+.co{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:36px 0;border-top:1px solid var(--rule)}
+.co .meta{position:relative}
+@media(min-width:900px){.co .meta>div{position:sticky;top:96px}}
+.when{font-weight:700;color:var(--mute);font-size:15px;margin:6px 0 2px}
+.where{color:var(--mute);font-size:15px}
+.co .meta a{font-weight:700}
+.line{margin-bottom:34px}
+.line:last-child{margin-bottom:0}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:6px 14px 6px 8px;border-radius:999px;color:#fff;background:var(--c)}
+.badge i{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid rgba(0,0,0,.25)}
+.amb .badge{color:#1a1200}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13.5px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--card);color:var(--mute)}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:6px;border-radius:3px;background:var(--c)}
+.stops li{position:relative;padding:0 0 18px 42px}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:2px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--stn);border:4px solid var(--ink);box-sizing:border-box}
+.stops b{display:block;font-size:17px;line-height:1.35}
+.stops p{color:var(--mute);font-size:15.5px;margin-top:3px;max-width:68ch}
+.blu{--c:var(--blue)}.amb{--c:var(--amber)}.rd{--c:var(--red)}.grn{--c:var(--green)}
+@media(max-width:820px){.co{grid-template-columns:minmax(0,1fr);gap:18px}}
+/* pub + achievements */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;padding:clamp(22px,3vw,34px)}
+.card h3{margin:12px 0 10px}
+.card p{color:var(--mute)}
+.card .btn{margin-top:20px}
+.ach{list-style:none;margin:14px 0 0;padding:0}
+.ach li{padding:12px 0;border-top:1px solid var(--rule);display:flex;gap:12px}
+.ach li:first-child{border-top:0}
+.ach li::before{content:"";flex:none;width:14px;height:14px;margin-top:6px;border-radius:50%;border:4px solid var(--c,var(--green));background:var(--stn)}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+.skills h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.skills h3 i{width:26px;height:6px;border-radius:3px;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:14.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1.5px solid var(--rule)}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.contact{background:#0e1116;color:#eef0f4}
+.contact .mute{color:#a3a9b6}
+.contact .btn{border-color:#eef0f4;color:#eef0f4}
+.contact .btn.p{border-color:var(--red);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(36px,5.5vw,64px)}
+.rows a,.rows div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #262b35;text-decoration:none;font-weight:700}
+.rows span{color:#a3a9b6;font-weight:500;overflow-wrap:anywhere;text-align:right}
+.rows a:hover span{color:#fff}
+.toast{font-size:14px;color:var(--green);min-height:22px;margin-top:10px}
+footer{background:#0e1116;color:#a3a9b6;font-size:14px;padding:22px max(5vw,16px);border-top:1px solid #262b35}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.map .draw{animation:none;stroke-dashoffset:0}.open b{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top"><i></i>Adarsh Jha</a>
+  <div class="links">
+    <a href="#work">Work</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="open"><b></b>Open to full-stack, backend &amp; forward deployed roles</div>
+      <h1>Adarsh Jha</h1>
+      <p class="role">Backend-focused full-stack engineer · Hyderabad</p>
+      <p class="lede">I build production SaaS end to end: schema design, RBAC, financial workflows, automation and LLM pipelines. Two live platforms built with React, NestJS and PostgreSQL now run 2,000+ trips a month and 150–200 buses every night.</p>
+      <div class="btns">
+        <a class="btn p" href="#contact">Get in touch</a>
+        <a class="btn" href="https://linkedin.com/in/adarsh-jha-go21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/adarshjha7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <svg class="map" viewBox="0 0 640 450" role="img" aria-label="Career route map: Graphic Era University in 2021, Regenesys in 2024, then Hustlers Ventures in 2025, which branches into FleetZen and Terminal 44, with an IEEE publication on a branch line">
+      <path class="ln draw" stroke="var(--green)" d="M40,370 V210 L100,150 H190" style="animation-delay:.5s"/>
+      <path class="ln draw" stroke="var(--amber)" d="M450,300 V170 L390,110 H270" style="animation-delay:.8s"/>
+      <path class="ln draw" stroke="var(--blue)" d="M450,300 L520,370 H610" style="animation-delay:.8s"/>
+      <path id="career" class="ln draw" stroke="var(--red)" d="M40,370 H220 L300,300 H450 L530,220 V80"/>
+      <g id="bus"><rect x="-17" y="-11" width="34" height="22" rx="6" fill="var(--ink)"/><rect x="-12" y="-7" width="9" height="7" rx="2" fill="var(--stn)"/><rect x="0" y="-7" width="9" height="7" rx="2" fill="var(--stn)"/></g>
+      <circle class="st" cx="190" cy="150" r="12"/><circle class="st" cx="270" cy="110" r="12"/><circle class="st" cx="610" cy="370" r="12"/>
+      <circle class="st" cx="220" cy="370" r="12"/><circle class="st" cx="530" cy="80" r="12"/>
+      <circle class="st" cx="40" cy="370" r="17"/><circle class="st" cx="450" cy="300" r="20"/>
+      <text x="110" y="124">IEEE IATMSI</text><text class="s" x="110" y="104">Published 2025</text>
+      <text x="262" y="84">Terminal 44</text><text class="s" x="262" y="64">150–200 buses daily</text>
+      <text x="625" y="410" text-anchor="end">FleetZen</text><text class="s" x="625" y="432" text-anchor="end">2,000+ trips/mo</text>
+      <text x="22" y="410">Graphic Era</text><text class="s" x="22" y="432">B.Tech 2021–25</text>
+      <text x="220" y="410" text-anchor="middle">Regenesys</text><text class="s" x="220" y="432" text-anchor="middle">Intern 2024</text>
+      <text x="440" y="346" text-anchor="end">Hustlers Ventures</text><text class="s" x="440" y="366" text-anchor="end">SDE I · 2025–now</text>
+      <text class="s" x="510" y="64" text-anchor="end">Next stop</text><text x="510" y="86" text-anchor="end">Your team</text>
+    </svg>
+  </div>
+</header>
+
+<section class="impact band" style="padding-block:0" aria-label="Impact in numbers">
+  <div class="wrap stats">
+    <div class="stat"><strong>2,000+</strong><span>trips a month on FleetZen's 40+ table multi-tenant schema</span></div>
+    <div class="stat"><strong>15 → 30</strong><span>parking bays at Terminal 44: capacity doubled across 2,700+ check-ins</span></div>
+    <div class="stat"><strong>₹4.2L</strong><span>more monthly revenue captured by profit-share tracking</span></div>
+    <div class="stat"><strong>90%</strong><span>less oversight effort with a 17-state insurance claims workflow</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head rv"><h2>Work that runs every day</h2><p class="mute">Each line below is a platform; each stop is something I designed, built and shipped to production.</p></div>
+    <div class="co rv" id="co-hv"></div>
+    <div class="co rv" id="co-rg"></div>
+  </div>
+</section>
+
+<section class="band" id="research" style="padding-top:0">
+  <div class="wrap duo">
+    <article class="card rv">
+      <span class="badge grn" style="--c:var(--green)"><i></i>IEEE IATMSI 2025</span>
+      <h3>IoT-integrated smart assistance system for specially abled students</h3>
+      <p>Published at IEEE IATMSI 2025, IIIT Gwalior. A wearable IoT pendant with GPS, heartbeat, ultrasonic and camera sensors, paired with a Flask app for real-time monitoring and SMS/call emergency alerts.</p>
+      <a class="btn" href="https://ieeexplore.ieee.org/document/10985283" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a>
+    </article>
+    <article class="card rv">
+      <span class="badge" style="--c:var(--red)"><i></i>Achievements</span>
+      <ul class="ach">
+        <li style="--c:var(--red)"><div><b>Winner</b>, E-Summit 2024 Fintech Hackathon, IIIT Delhi</div></li>
+        <li style="--c:var(--blue)"><div><b>Codeforces Pupil</b>, max rating 1384 · <a href="https://codeforces.com/profile/Gammu" target="_blank" rel="noopener">Gammu ↗</a></div></li>
+        <li style="--c:var(--amber)"><div><b>Finalist</b>: MIH 2.0 (IIMT Noida), HacKadthon (IIITDM Kancheepuram), Graph-EThon (GEU)</div></li>
+        <li style="--c:var(--green)"><div><b>G20 Symposium Finalist</b> (2023) · <b>Hacktoberfest Awardee</b> (2023)</div></li>
+        <li style="--c:var(--ink)"><div><b>B.Tech, Computer Engineering</b>, Graphic Era University · CGPA 8.62/10</div></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--card)">
+  <div class="wrap">
+    <div class="head rv"><h2>Toolkit</h2><p class="mute">What I reach for to take a product from schema to deploy.</p></div>
+    <div class="skills rv" id="sk"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's build something that ships.</h2>
+      <p class="mute" style="margin:18px 0 26px;max-width:46ch">I'm looking for full-stack, backend, frontend and forward deployed engineering roles. The fastest way to reach me is email.</p>
+      <div class="btns">
+        <a class="btn p" href="mailto:jhaadarsh195@gmail.com">Email me</a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+      </div>
+      <p class="toast" id="toast" role="status"></p>
+    </div>
+    <div class="rows">
+      <a href="mailto:jhaadarsh195@gmail.com">Email<span>jhaadarsh195@gmail.com</span></a>
+      <a href="tel:+917355578308">Phone<span>+91 73555 78308</span></a>
+      <a href="https://linkedin.com/in/adarsh-jha-go21" target="_blank" rel="noopener">LinkedIn<span>adarsh-jha-go21 ↗</span></a>
+      <a href="https://github.com/adarshjha7" target="_blank" rel="noopener">GitHub<span>adarshjha7 ↗</span></a>
+      <a href="https://codeforces.com/profile/Gammu" target="_blank" rel="noopener">Codeforces<span>Gammu ↗</span></a>
+      <div>Based in<span>Hyderabad, India</span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Adarsh Jha · Built as a route map, because my code moves buses.</div></footer>
+
+<script>
+{
+const esc=s=>s;
+const jobs={
+ hv:{name:'Hustlers Ventures',sub:'formerly Twilight Bus',url:'https://hustlersventures.co/',role:'Software Development Engineer I (Problem Solver)',when:'Aug 2025 – Present',where:'Hyderabad, India',lines:[
+  {cls:'blu',name:'FleetZen',what:'Fleet management & finance platform',tags:['React','TypeScript','NestJS','Supabase PostgreSQL','Azure'],stops:[
+   ['Architected a production multi-tenant SaaS','50+ vehicles, 300+ staff and 2,000+ monthly trips on a 40+ table schema with row-level security, triggers and stored procedures; deployed on Azure via GitHub Actions CI/CD.'],
+   ['17-state insurance claims workflow','Automatic timeline logging cut oversight effort by 90%, backed by API end-to-end and Selenium UI regression tests.'],
+   ['Driver payroll that recalculates itself','PostgreSQL triggers across 2,000+ trips/month, with split settlements, bank-ready CSV exports and payment audit trails.'],
+   ['Profit-share revenue tracking','Daily 6 AM cache refresh in ~1s, capturing ₹4.2L more monthly revenue.'],
+   ['Security built into every layer','Database-driven RBAC enforced at UI and API, HttpOnly cookie auth, CSRF protection and log redaction.'],
+   ['Bulk trip editing','Atomic multi-table updates across trips, staff and events, with automatic re-verification on change.'],
+   ['Compliance lapses down to zero','Automated WhatsApp reminders for vehicle documents and dues.'],
+   ['Billing module','Catalog matching and vendor analytics cut manual bill entry by 70%.']]},
+  {cls:'amb',name:'Terminal 44',what:'Bus terminal operations platform',tags:['React','NestJS','PostgreSQL','Node.js','PM2','Gemini','Petpooja API'],stops:[
+   ['Doubled parking capacity, 15 → 30 bays','Mobile-first terminal operations for 150–200 buses daily: bay allocation and check-in/out across 2,700+ check-ins.'],
+   ['WhatsApp-to-POS ordering with Petpooja','Regex parsing with Gemini fallback and 1,750+ aliases over a 33-item menu; deployed on VPS after review with Petpooja’s API team.'],
+   ['Automation platform: 9+ scheduled agents on one VPS','Runs 6 recurring ops and investor reports plus tiered fleet-issue escalation.'],
+   ['Automated daily revenue reporting','Time-slot breakdowns of ₹1.4–2.3L daily sales from Petpooja exports with WhatsApp summaries; 20 days of history reconciled exactly.'],
+   ['Bus expectancy & missed-arrival tracker','Tracks ~170 regular buses, with a searchable directory of 379 drivers (~1,000 trips per 14 days) and one-tap calling.'],
+   ['Driver payouts with safeguards','Trip-level records, duplicate-payment protection, settlement locking and Excel exports.'],
+   ['One source of truth for analytics','Centralized bus analytics with deduplication and time-slot attribution, consistent across 5 dashboards.'],
+   ['Vision-LLM petty cash pipeline','Python/FastAPI + Gemini turning WhatsApp receipt photos into structured records.']]}]},
+ rg:{name:'Regenesys',role:'Software Developer Intern (Backend)',when:'Sep 2024 – Jan 2025',where:'Navi Mumbai, India',lines:[
+  {cls:'rd',name:'Backend & ML',what:'Internship',tags:['Next.js','NestJS','OAuth 2.0','BERT','spaCy','GPT-2'],stops:[
+   ['Static rendering at scale','Next.js service generating 100,000+ pages; LRU-cache rate limiting and Microsoft OAuth 2.0 in NestJS.'],
+   ['CV parser and JD generator','Structured extraction with BERT, spaCy and BiLSTM, plus a GPT-2-based job description generator.']]}]}
+};
+const co=(j)=>`<div class="meta"><div><h3>${j.url?`<a href="${j.url}" target="_blank" rel="noopener">${j.name} ↗</a>`:j.name}</h3>${j.sub?`<div class="where">${j.sub}</div>`:''}<p class="when">${j.when}</p><p style="font-weight:500">${j.role}</p><p class="where">${j.where}</p></div></div><div>${j.lines.map(l=>`<div class="line ${l.cls}"><div class="lhead"><span class="badge"><i></i>${l.name}</span><span class="mute" style="font-weight:500">${l.what}</span></div><div class="tags" style="margin-bottom:20px">${l.tags.map(t=>`<span>${t}</span>`).join('')}</div><ol class="stops">${l.stops.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></div>`).join('')}</div>`;
+document.getElementById('co-hv').innerHTML=co(jobs.hv);
+document.getElementById('co-rg').innerHTML=co(jobs.rg);
+const sk=[['Languages','var(--red)',['TypeScript','JavaScript','Python','C++','SQL']],['Backend','var(--blue)',['NestJS','Node.js','FastAPI','REST APIs','WebSockets','Microservices','RBAC','Google Apps Script']],['Frontend','var(--amber)',['React 18','Next.js','Tailwind CSS','React Query','Vite']],['Databases','var(--green)',['PostgreSQL (Supabase)','SQLite','Row-Level Security','Stored Procedures','Triggers']],['Cloud, DevOps & Testing','var(--ink)',['Azure App Service','GitHub Actions CI/CD','Linux VPS','PM2','Git','Selenium','Postman']],['AI / LLM','var(--mute)',['Gemini','OpenRouter','Vision LLMs','Claude Code','Cursor']]];
+document.getElementById('sk').innerHTML=sk.map(([h,c,a])=>`<div style="--c:${c}"><h3><i></i>${h}</h3><div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bus=document.getElementById('bus');
+if(reduce){bus.setAttribute('transform','translate(530,150) rotate(-90)')}else{
+  const NS='http://www.w3.org/2000/svg',m=document.createElementNS(NS,'animateMotion');
+  m.setAttribute('dur','7s');m.setAttribute('repeatCount','indefinite');m.setAttribute('rotate','auto');m.setAttribute('begin','1.4s');
+  m.setAttribute('keyPoints','0;1;1');m.setAttribute('keyTimes','0;0.8;1');m.setAttribute('calcMode','linear');
+  const mp=document.createElementNS(NS,'mpath');mp.setAttribute('href','#career');m.appendChild(mp);bus.appendChild(m);
+  bus.setAttribute('transform','translate(40,370)');
+  setTimeout(()=>bus.removeAttribute('transform'),1400);
+}
+const els=document.querySelectorAll('.rv');
+if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));
+}
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('jhaadarsh195@gmail.com');toast.textContent='Email copied: jhaadarsh195@gmail.com'}
+  catch(e){toast.textContent='Copy blocked here — my email is jhaadarsh195@gmail.com'}
+});
+}
+</script>
+</body>
+</html>
